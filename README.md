@@ -3,7 +3,7 @@
 [![CI](https://github.com/AdlinZ/ORIN/actions/workflows/ci.yml/badge.svg)](https://github.com/AdlinZ/ORIN/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/AdlinZ/ORIN/actions/workflows/codeql.yml/badge.svg)](https://github.com/AdlinZ/ORIN/actions/workflows/codeql.yml)
 [![Gitleaks](https://github.com/AdlinZ/ORIN/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/AdlinZ/ORIN/actions/workflows/gitleaks.yml)
-[![Coverage](https://img.shields.io/badge/coverage-artifacts%20available-blue)](./docs/功能完成度.md#4-当前测试与覆盖率)
+[![Coverage](https://img.shields.io/badge/coverage-artifacts%20available-blue)](./docs/功能完成度.md#5-测试与覆盖率)
 [![Docker](https://img.shields.io/badge/docker-smoke%20verified-green)](./scripts/docker-smoke.sh)
 [![Version](https://img.shields.io/badge/version-0.2.0-0f766e)](./VERSION)
 [![License](https://img.shields.io/badge/license-MIT-green)](./README.md#license)
@@ -70,15 +70,9 @@ flowchart LR
 
 ## 当前能力
 
-| 领域 | 当前可用能力 | 仍需真实环境验收 |
-|------|--------------|------------------|
-| 智能体 | 列表、接入、工作台、会话、网关调用 | 真实 Provider 对话、知识绑定回答 |
-| 知识库 | 知识资产、文档处理入口、检索测试 | Milvus、Embedding、完整上传检索闭环 |
-| 模型 | Provider 配置、模型管理、定价配置 | 各 Provider 的真实凭据与稳定性 |
-| 治理 | API Key、Trace、审计、运行监控 | 生产流量、告警与容量验证 |
-| 高级能力 | Workflow、MCP、多智能体协作入口与执行骨架 | RabbitMQ、复杂节点和真实协作子任务 |
+平台骨架与入口齐全，智能体、知识库、模型、API Key、Trace 与审计均有真实代码入口。真实 Provider、Milvus、RabbitMQ、复杂 Workflow 节点与外部客户端属于条件能力，须在真实依赖下验收；页面存在不等于能力闭环。
 
-页面存在不等于能力已经闭环。逐模块成熟度、依赖和验收口径见 [功能完成度](./docs/功能完成度.md)。
+逐模块成熟度、依赖和验收口径见 [功能完成度](./docs/功能完成度.md)，阶段计划与未完成项见 [路线图](./docs/路线图.md)。
 
 ## 30 秒启动
 
@@ -161,9 +155,7 @@ ORIN 可以接入 Dify、RAGFlow、远程 MCP Server 和其他模型服务，但
 
 ## 版本与状态
 
-当前产品线：`0.2.0`。根目录 [VERSION](./VERSION) 是仓库版本唯一真相源。三端构建清单、MCP Server 和 MCP bridge 必须与它保持一致。
-
-当前基线可启动、可构建，智能体、知识库、模型、API Key、Trace 与审计均有真实代码入口。依赖真实 Provider、Milvus、RabbitMQ 或外部客户端的能力属于条件能力，不应仅凭页面或 mock E2E 宣称完整交付。
+当前产品线：`0.2.0`；根目录 [VERSION](./VERSION) 是版本唯一真相源，三端构建清单、MCP Server 与 bridge 必须与其一致。能力成熟度、条件能力与验收边界统一见 [功能完成度](./docs/功能完成度.md)。
 
 ## License
 

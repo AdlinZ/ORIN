@@ -353,6 +353,90 @@ function status() {
     db_status
 }
 
+function require_docker() {
+    if ! command -v docker > /dev/null 2>&1; then
+        echo -e "${RED}错误: 未安装 Docker${NC}"
+        echo -e "${YELLOW}请先安装 Docker Engine 或 Docker Desktop${NC}"
+        return 1
+    fi
+
+    if docker compose version > /dev/null 2>&1; then
+        COMPOSE_BIN="docker compose"
+    elif command -v docker-compose > /dev/null 2>&1; then
+        COMPOSE_BIN="docker-compose"
+    else
+        echo -e "${RED}错误: 未找到 Docker Compose${NC}"
+        return 1
+    fi
+}
+
+function require_env_file() {
+    if [ ! -f "$SCRIPT_DIR/.env" ]; then
+        echo -e "${RED}缺少 .env 文件${NC}"
+        echo -e "${YELLOW}请先执行: cp .env.example .env，并替换密码、JWT_SECRET、CORS 等必填项${NC}"
+        return 1
+    fi
+}
+
+function compose_deploy() {
+    require_docker || exit 1
+    require_env_file || exit 1
+
+    cd "$SCRIPT_DIR"
+    echo -e "${YELLOW}停止旧容器（保留数据卷）...${NC}"
+    $COMPOSE_BIN --env-file .env down || true
+
+    echo -e "${YELLOW}构建并启动服务...${NC}"
+    $COMPOSE_BIN --env-file .env up --build -d || exit 1
+
+    echo -e "${YELLOW}等待后端健康检查...${NC}"
+    local port="${BACKEND_PORT:-8080}"
+    local elapsed=0
+    until curl -fsS "http://127.0.0.1:${port}/api/v1/health" > /dev/null 2>&1; do
+        if [ "$elapsed" -ge 180 ]; then
+            echo -e "${RED}后端 180 秒内未就绪${NC}"
+            $COMPOSE_BIN --env-file .env ps
+            $COMPOSE_BIN --env-file .env logs --tail=50 orin-backend
+            exit 1
+        fi
+        sleep 3
+        elapsed=$((elapsed + 3))
+    done
+
+    $COMPOSE_BIN --env-file .env ps
+    echo -e "${GREEN}部署完成${NC}"
+    echo -e "管理台: ${GREEN}http://localhost:${FRONTEND_PORT:-5173}${NC}（端口以 .env 为准）"
+    echo -e "后端:   ${GREEN}http://localhost:${BACKEND_PORT:-8080}${NC}"
+}
+
+function compose_up() {
+    require_docker || exit 1
+    require_env_file || exit 1
+    cd "$SCRIPT_DIR"
+    $COMPOSE_BIN --env-file .env up -d
+}
+
+function compose_down() {
+    require_docker || exit 1
+    require_env_file || exit 1
+    cd "$SCRIPT_DIR"
+    $COMPOSE_BIN --env-file .env down
+}
+
+function compose_ps() {
+    require_docker || exit 1
+    require_env_file || exit 1
+    cd "$SCRIPT_DIR"
+    $COMPOSE_BIN --env-file .env ps
+}
+
+function compose_logs() {
+    require_docker || exit 1
+    require_env_file || exit 1
+    cd "$SCRIPT_DIR"
+    $COMPOSE_BIN --env-file .env logs -f --tail=200
+}
+
 case "$1" in
     start)
         start
@@ -386,10 +470,32 @@ case "$1" in
         flyway_migrate
         flyway_status
         ;;
+    deploy)
+        compose_deploy
+        ;;
+    up)
+        compose_up
+        ;;
+    down)
+        compose_down
+        ;;
+    ps)
+        compose_ps
+        ;;
+    logs)
+        compose_logs
+        ;;
     *)
-        echo "用法: $0 {start|stop|restart|status|db|flyway-status|flyway-repair|flyway-migrate|flyway-fix}"
+        echo "用法: $0 {deploy|up|down|ps|logs|start|stop|restart|status|db|flyway-status|flyway-repair|flyway-migrate|flyway-fix}"
         echo ""
-        echo "命令说明:"
+        echo "Docker Compose 部署:"
+        echo "  deploy        - 校验 .env，构建并启动全部服务（等价于旧 deploy.sh）"
+        echo "  up            - 启动已构建的容器"
+        echo "  down          - 停止并移除容器（保留数据卷）"
+        echo "  ps            - 查看容器状态"
+        echo "  logs          - 跟踪全部容器日志"
+        echo ""
+        echo "本机进程模式:"
         echo "  start         - 启动 ORIN 系统（包含数据库检查）"
         echo "  stop          - 停止 ORIN 系统"
         echo "  restart       - 重启 ORIN 系统"

@@ -69,13 +69,9 @@ describe('mock fallback guardrails', () => {
 
   it('keeps knowledge document upload progress tied to real transport events', () => {
     const api = read('src/api/knowledge.js')
-    const component = read('src/views/Knowledge/components/DocumentList.vue')
 
     expect(api).toContain('uploadDocument = (kbId, file, uploadedBy, options = {})')
     expect(api).toContain('...options')
-    expect(component).toContain('onUploadProgress')
-    expect(component).not.toContain('模拟上传进度')
-    expect(component).not.toContain('uploadProgress.value += 10')
   })
 
   it('keeps asset schema preview deterministic and based on uploaded text', () => {

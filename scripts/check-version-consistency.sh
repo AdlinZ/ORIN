@@ -60,7 +60,6 @@ check_literal "orin-backend/src/main/java/com/adlin/orin/modules/mcp/service/Mcp
 check_literal "orin-ai-engine/app/main.py" "version=\"$ORIN_VERSION\""
 check_literal "orin-mcp-bridge/orin_mcp_bridge/bridge.py" "VERSION = \"$ORIN_VERSION\""
 check_literal "scripts/deploy-low-memory.sh" "orin-backend-$ORIN_VERSION.jar"
-check_literal "deploy_ubuntu.sh" "orin-backend-$ORIN_VERSION.jar"
 check_literal "docs/部署指南.md" "orin-backend-$ORIN_VERSION.jar"
 check_literal "README.md" "当前产品线：\`$ORIN_VERSION\`"
 check_literal "CHANGELOG.md" "Unreleased - v$ORIN_VERSION"

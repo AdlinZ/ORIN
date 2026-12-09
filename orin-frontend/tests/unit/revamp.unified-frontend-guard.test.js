@@ -110,7 +110,6 @@ describe('unified frontend 1.0 guardrails', () => {
 
   it('keeps raw Element Plus tables behind unified table wrappers', () => {
     const allowedRawTableFiles = new Set([
-      path.join(root, 'src/components/ResizableTable.vue'),
       path.join(root, 'src/components/orin/OrinAuditTable.vue')
     ])
     const files = []
@@ -267,7 +266,6 @@ describe('unified frontend 1.0 guardrails', () => {
     expect(read('src/views/Workflow/WorkflowList.vue')).toContain('toWorkflowListViewModel')
     expect(read('src/views/Workflow/WorkflowExecution.vue')).toContain('toWorkflowTaskViewModel')
     expect(read('src/views/Workflow/WorkflowExecution.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/views/Workflow/components/WorkflowHistory.vue')).toContain('OrinDataTable')
   })
 
   it('keeps Wave 4 knowledge pages on Orin shell primitives', () => {
@@ -316,19 +314,14 @@ describe('unified frontend 1.0 guardrails', () => {
     expect(read('src/views/Knowledge/KBDetail.vue')).not.toContain("from '@/utils/request'")
     expect(read('src/views/Knowledge/DocumentDetail.vue')).not.toContain("from '@/utils/request'")
     expect(read('src/views/Knowledge/EmbeddingLab.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/views/Knowledge/components/DocumentList.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/views/Knowledge/components/RetrievalTest.vue')).not.toContain("from '@/utils/request'")
     expect(read('src/views/Knowledge/components/RagEvaluation.vue')).not.toContain("from '@/utils/request'")
     expect(read('src/views/Knowledge/components/KnowledgeMeta.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/components/DocumentManager.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/components/DocumentManager.vue')).toContain('OrinDataTable')
     expect(read('src/views/Knowledge/RetrievalTestPage.vue')).toContain('toRetrievalResultViewModel')
   })
 
   it('keeps multimodal upload and file management behind api modules', () => {
     const files = [
       'src/views/System/FileManagement.vue',
-      'src/components/MultimodalUpload.vue',
       'src/views/Agent/components/VideoGenerator.vue'
     ]
 
@@ -344,7 +337,6 @@ describe('unified frontend 1.0 guardrails', () => {
   it('keeps unified gateway child tabs on unified table primitives', () => {
     const gatewayTabs = [
       'src/views/System/components/gateway/UnifiedGatewayAclTab.vue',
-      'src/views/System/components/gateway/UnifiedGatewayOverviewTab.vue',
       'src/views/System/components/gateway/UnifiedGatewayPoliciesTab.vue',
       'src/views/System/components/gateway/UnifiedGatewayRoutesTab.vue',
       'src/views/System/components/gateway/UnifiedGatewayServicesTab.vue'
@@ -355,17 +347,11 @@ describe('unified frontend 1.0 guardrails', () => {
     }
   })
 
-  it('keeps shared agent management widgets behind api modules', () => {
-    expect(read('src/components/AgentVersionManager.vue')).not.toContain("from '@/utils/request'")
-    expect(read('src/components/AgentVersionManager.vue')).toContain('OrinDataTable')
-  })
-
   it('keeps Wave 5 runtime monitor pages on Orin shell and state primitives', () => {
     const wave5ShellPages = [
       'src/views/Trace/TraceViewer.vue',
       'src/views/Monitor/TaskQueue.vue',
       'src/views/Monitor/ErrorStats.vue',
-      'src/views/Monitor/CostStats.vue',
       'src/views/System/AlertManagement.vue',
       'src/views/Monitor/LogArchive.vue',
       'src/views/Monitor/DataFlow.vue',
@@ -400,7 +386,6 @@ describe('unified frontend 1.0 guardrails', () => {
       'src/views/Monitor/ServerNodeDetail.vue',
       'src/views/Monitor/LatencyStats.vue',
       'src/views/Monitor/ErrorStats.vue',
-      'src/views/Monitor/CostStats.vue',
       'src/views/System/AlertManagement.vue',
       'src/views/Monitor/LogArchive.vue',
       'src/views/Monitor/RateLimit.vue'
@@ -539,8 +524,6 @@ describe('unified frontend 1.0 guardrails', () => {
     expect(dataWall).toContain('class="light-datawall"')
     expect(dataWall).toContain('getServerHardware')
     expect(dataWall).not.toContain("from '@/utils/request'")
-
-    expect(read('src/components/ServerHardwareCard.vue')).not.toContain("from '@/utils/request'")
 
     const notFound = read('src/views/Error/NotFound.vue')
     expect(notFound).toContain('class="bsod-container"')
