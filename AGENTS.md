@@ -262,7 +262,7 @@ bash scripts/smoke-test.sh
 | 架构原则 | [docs/架构设计.md](./docs/架构设计.md) |
 | 编码规范 | [docs/开发规范.md](./docs/开发规范.md) |
 | 前端专项 | [orin-frontend/docs/](./orin-frontend/docs/) |
-| 待办 | [TODO.md](./TODO.md) |
+| 待办 | [docs/路线图.md](./docs/路线图.md) 第 4 节 |
 
 ## 10. 严禁事项速记
 

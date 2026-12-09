@@ -18,6 +18,14 @@ The repository `VERSION` file and the current `main` branch are the source of tr
 
 - Bypassed macOS/system HTTP proxies for loopback MCP bridge targets so the documented local ORIN bridge path does not fail with a proxy-generated 502; remote targets continue to honor the environment proxy.
 
+### Repository cleanup
+
+- Removed 39 unreferenced frontend files (~12.3k lines) and 8 dead backend classes; updated the frontend revamp guard tests accordingly.
+- Merged duplicated status/roadmap content into `docs/路线图.md` and `docs/功能完成度.md`; removed `TODO.md` and the duplicated README status blocks.
+- Consolidated deployment entrypoints into the root `docker-compose.yml` plus `manage.sh` (`deploy|up|down|ps|logs`); removed `deploy.sh`, `deploy_ubuntu.sh`, and `start_orin.bat`. Windows uses `docker compose --env-file .env up --build -d`.
+- Moved `mvp/api-gateway-checker/` out of the repository to the external archive at `/data/shared/orin-research/archive/api-gateway-checker` (this workspace, not part of the repo).
+- Verification after cleanup: backend 571 tests passed; frontend build passed and 143 tests passed. AI Engine (86) and MCP bridge (6) were not touched and keep the baseline results.
+
 ### Removed from the restored baseline
 
 - Removed the standalone Runner enrollment and machine-management subsystem.
